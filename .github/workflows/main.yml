@@ -1,0 +1,17 @@
+name: Run Bank C++ Project
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Compile and run
+        run: |
+          g++ -std=c++20 -Wall -Wextra "file.cpp" "bank database project.cpp" -o bank_app
+          ./bank_app
